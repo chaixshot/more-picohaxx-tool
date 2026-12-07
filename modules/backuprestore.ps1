@@ -432,7 +432,7 @@ function Perform-ChangeFirmware {
 
         foreach ($item in $flashMap) {
             if (Test-Path $item.Path) {
-                $sCMDLine = "write-part $($item.Part) $($item.Path)"
+                $sCMDLine = "write-part $($item.Part) `"$($item.Path)`""
                 $logMsg = "Flashing firmware ${cCyan}$($item.Part)${cReset} to device..."
 
                 Invoke-EdlCommandWithRetry -CommandLine $sCMDLine -LogMessage $logMsg -ItemLabel $item.Part -ActionName "flashing partition"

@@ -282,7 +282,7 @@ function Flash-EngineeringABL {
         # Backup ABL if doesn't exist
         if (-not (Test-Path $backupAbl) -or (Get-Item $backupAbl).Length -eq 0) {
             Write-Log "Backing up original ABL to '${cCyan}${backupAbl}${cReset}'..." "Action"
-            if (-not (Execute-EdlCommand "read-part abl $backupAbl") -or !(Test-Path $backupAbl) -or (Get-Item $backupAbl).Length -eq 0) { 
+            if (-not (Execute-EdlCommand "read-part abl `"$backupAbl`"") -or !(Test-Path $backupAbl) -or (Get-Item $backupAbl).Length -eq 0) {
                 throw "Backing up ABL failed with code ${cCyan}${LASTEXITCODE}${cReset}."
             }
         } else {
@@ -293,7 +293,7 @@ function Flash-EngineeringABL {
         if (-not (Test-Path $backupDevInfo) -or (Get-Item $backupDevInfo).Length -eq 0) {
             Write-Log ""
             Write-Log "Backing up original Devinfo to '${cCyan}${backupDevInfo}${cReset}'..." "Action"
-            if (-not (Execute-EdlCommand "read-part devinfo $backupDevInfo") -or !(Test-Path $backupDevInfo) -or (Get-Item $backupDevInfo).Length -eq 0) {
+            if (-not (Execute-EdlCommand "read-part devinfo `"$backupDevInfo`"") -or !(Test-Path $backupDevInfo) -or (Get-Item $backupDevInfo).Length -eq 0) {
                 throw "Backing up Devinfo failed with code ${cCyan}${LASTEXITCODE}${cReset}."
             }
         } else {
@@ -303,14 +303,14 @@ function Flash-EngineeringABL {
         # Flash custom ABL
         Write-Log ""
         Write-Log "Flashing engineering ABL..." "Action"
-        if (-not (Execute-EdlCommand "write-part abl $AblPath")) { 
+        if (-not (Execute-EdlCommand "write-part abl `"$AblPath`"")) {
             throw "Flashing engineering ABL failed with code ${cCyan}${LASTEXITCODE}${cReset}."
         }
 
         # Flash custom Devinfo
         Write-Log ""
         Write-Log "Flashing engineering Devinfo..." "Action"
-        if (-not (Execute-EdlCommand "write-part devinfo $DevInfoPath")) { 
+        if (-not (Execute-EdlCommand "write-part devinfo `"$DevInfoPath`"")) {
             throw "Flashing engineering Devinfo failed with code ${cCyan}${LASTEXITCODE}${cReset}."
         }
     } catch {

@@ -312,7 +312,7 @@ function IsShellRootAccess {
         return $true
     }
 
-    Write-Log "If ${cCyan}Magisk${cReset} prompts for ${cCyan}Superuser${cReset} access on the headset display, be sure to grant it. Or grant ${cCyan}[SharedUID] Shell${cReset} access from the ${cCyan}Magisk${cReset} app in the ${cCyan}Superuser${cReset} tab." "Error"
+    Write-Log "If ${cCyan}Magisk${cReset} prompts for ${cCyan}Superuser${cReset} access on the headset display, be sure to grant it. Or grant ${cCyan}[SharedUID] Shell${cReset} access from the ${cCyan}Magisk${cReset} app in the ${cCyan}Superuser${cReset} tab." "Interactive"
     return $false
 }
 
@@ -464,7 +464,7 @@ function Perform-PullImage([string]$partition) {
         Write-Log "Pulling stock '${cCyan}$partition${cReset}' image..." "Action"
 
         # Pull target image
-        if (-not (Execute-EdlCommand "read-part $partition $dumpedImg") -or !(Test-Path $dumpedImg) -or (Get-Item $dumpedImg).Length -eq 0) {
+        if (-not (Execute-EdlCommand "read-part $partition `"$dumpedImg`"") -or !(Test-Path $dumpedImg) -or (Get-Item $dumpedImg).Length -eq 0) {
             throw "Pulling '${cCyan}$partition${cReset}' image failed with code ${cCyan}${LASTEXITCODE}${cReset}."
         }
         $imgPath = (Get-Item $dumpedImg).FullName
@@ -608,7 +608,7 @@ function FlashBoot-ViaEDL([string]$partition, [string]$imagePath) {
         }
 
         Write-Log "Flashing ${cCyan}$partition${cReset} partiton with '${cCyan}$( $imagePath )${cReset}'..." "Action"
-        if (-not (Execute-EdlCommand "write-part $partition $($imagePath)")) {
+        if (-not (Execute-EdlCommand "write-part $partition `"$($imagePath)`"")) {
             throw "Failed to flash ${cCyan}$partition${cReset} partiton."
         }
     } catch {
