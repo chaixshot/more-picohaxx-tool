@@ -312,7 +312,7 @@ function IsShellRootAccess {
         return $true
     }
 
-    Write-Log "If ${cCyan}Magisk${cReset} prompts for ${cCyan}Superuser${cReset} access on the headset display, be sure to grant it. Or grant ${cCyan}[SharedUID] Shell${cReset} access from the ${cCyan}Magisk${cReset} app in the ${cCyan}Superuser${cReset} tab." "Error"
+    Write-Log "If ${cCyan}Magisk${cReset} prompts for ${cCyan}Superuser${cReset} access on the headset display, be sure to grant it. Or grant ${cCyan}[SharedUID] Shell${cReset} access from the ${cCyan}Magisk${cReset} app in the ${cCyan}Superuser${cReset} tab." "Interactive"
     return $false
 }
 
