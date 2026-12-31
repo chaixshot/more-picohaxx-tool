@@ -23,7 +23,7 @@ This tool contains a comprehensive set automation scripts for unlock Bootloader,
 - **Pico 4 Enterprise**: Confirmed working (v5.13.8 and below).
 - **Pico 4 Ultra**: Visit [KernelSU_Sparrow](https://github.com/aeongdesu/KernelSU_Sparrow).
 - **Pico Neo 3**: Confirmed working (v5.13.7 and below).
-- **Pico Neo 3 Pro**: Unknown.
+- **Pico Neo 3 Pro**: Confirmed working (v5.13.7 and below).
 - **Pico Neo 3 Enterprise**: Unknown.
 
 ## Prerequisites
